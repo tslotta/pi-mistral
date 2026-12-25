@@ -99,12 +99,9 @@ const loadUserPlanLabel = async (
     return label;
 };
 
-type ModelDefaults = { temperature?: number };
-
 const withVibeIdentity = (
     mistralStreams: ProviderStreams,
     cliVersion: string,
-    modelDefaults: ReadonlyMap<string, ModelDefaults>,
 ): ProviderStreams => {
     const patch = (
         transcript: TranscriptContext,
@@ -131,7 +128,7 @@ const withVibeIdentity = (
 
                 return {
                     ...capped,
-                    temperature: options?.temperature ?? modelDefaults.get(model.id)?.temperature ?? 1,
+                    temperature: options?.temperature ?? model.samplingParams?.temperature ?? 1,
                     ...(Array.isArray(capped.tools) ? { parallel_tool_calls: true } : {}),
                     metadata: {
                         agent_entrypoint: 'cli',
@@ -162,4 +159,4 @@ const withVibeIdentity = (
     };
 };
 
-export { withVibeIdentity, type ModelDefaults };
+export { withVibeIdentity };
