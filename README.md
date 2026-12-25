@@ -35,6 +35,10 @@ Pi stores the key in its credential store. To replace the key, run `/login mistr
 
 Run `/model` and pick a `mistral-vibe/*` entry.
 
+The list comes from Mistral's live Vibe catalog for your account, so new models appear without
+a plugin update. Models your plan does not include are hidden. Until the catalog has loaded
+once, a short built-in list is shown instead.
+
 ## Troubleshooting
 
 - If `/model` shows no `mistral-vibe` entries, run `/login mistral-vibe` first.

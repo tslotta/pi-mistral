@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- Models: the list now comes from the account's live `vibe-code` catalog instead of five
+  hardcoded IDs, so new models appear and retired ones disappear without an update.
+- Models: the catalog is now actually fetched after a browser sign-in; the OAuth credential
+  was ignored before, which left Pi's static catalog in use.
+- Models: models the account's plan does not include (`requires`) are hidden, as are models
+  without tool calling.
+- Models: only the reasoning levels the catalog lists are offered, and the catalog temperature
+  survives a restore from Pi's model cache.
+- Development: tests for the catalog, run in CI.
+
 ## 0.1.3 - 2026-12-10
 
 - Images: a request carries at most 8 images, the number Mistral documents and the
